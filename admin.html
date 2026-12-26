@@ -1,0 +1,172 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: https:; connect-src 'self' https://egbsshfvwibetzcqhqyo.supabase.co wss://egbsshfvwibetzcqhqyo.supabase.co; object-src 'none'; base-uri 'self'; form-action 'self'">
+    <title>Owner panel — ChristmasSense</title>
+    <link rel="icon" type="image/svg+xml" href="favicon.svg">
+    <link rel="stylesheet" href="css/style.css?v=12">
+    <script src="assets/vendor/supabase.min.js"></script>
+</head>
+<body data-page="admin">
+<div class="shimmer-line top-shimmer"></div>
+<canvas id="snow"></canvas>
+
+<header class="site-header">
+    <nav class="nav">
+        <a class="brand" href="index.html"><span class="christmas">CHRISTMAS</span><span class="sense">SENSE</span></a>
+        <div class="nav-links" id="nav-links">
+            <a href="index.html">Home</a>
+            <a href="forum.html">Forum</a>
+            <a href="https://discord.gg/Rs5pPWQd9" class="nav-discord" target="_blank" rel="noopener noreferrer">Discord</a>
+            <a href="chat.html" data-auth="user" hidden>Chat</a>
+            <a href="account.html" data-auth="user" hidden>Account</a>
+            <a href="admin.html" data-auth="owner" hidden>Admin</a>
+        </div>
+        <div class="nav-right">
+            <div id="nav-user" hidden></div>
+            <a href="login.html" class="nav-login" data-auth="guest">Sign in</a>
+            <a href="register.html" class="btn btn-primary btn-sm nav-cta" data-auth="guest">Invite signup</a>
+            <button type="button" class="btn btn-ghost btn-sm nav-logout" data-auth="user" data-action="logout" hidden>Logout</button>
+            <button type="button" class="nav-toggle" id="nav-toggle" aria-label="Menu">☰</button>
+        </div>
+    </nav>
+</header>
+
+<main class="page">
+    <div class="container">
+        <div class="page-head">
+            <div>
+                <div class="eyebrow">Owner panel</div>
+                <h1 class="page-title">Administration</h1>
+                <p class="page-sub">Generate subscription keys and invite codes, manage users and subscriptions.</p>
+            </div>
+            <button class="btn" type="button" id="refresh-all">Refresh data</button>
+        </div>
+
+        <div id="admin-denied" class="alert alert-danger" hidden>Owner access required. Sign in with the owner account to open this page.</div>
+
+        <div id="admin-app" hidden>
+            <div class="grid grid-2" style="align-items:start">
+                <section class="card card-pad card-shimmer">
+                    <h2 class="card-title">Generate subscription keys</h2>
+                    <p class="card-desc" style="margin-bottom:16px">Keys are single-use. The duration is added to the user's current subscription when redeemed.</p>
+                    <form id="key-form">
+                        <div class="form-grid">
+                            <div class="form-row">
+                                <label for="key-days">Duration</label>
+                                <select id="key-days">
+                                    <option value="1">1 day</option>
+                                    <option value="7">7 days</option>
+                                    <option value="30" selected>30 days — 1 month</option>
+                                    <option value="90">90 days — 3 months</option>
+                                    <option value="365">365 days — 1 year</option>
+                                    <option value="custom">Custom…</option>
+                                </select>
+                            </div>
+                            <div class="form-row">
+                                <label for="key-count">Quantity</label>
+                                <input id="key-count" type="number" min="1" max="100" value="1">
+                            </div>
+                        </div>
+                        <div class="form-row" id="key-custom-row" hidden>
+                            <label for="key-custom-days">Custom days (1–3650)</label>
+                            <input id="key-custom-days" type="number" min="1" max="3650" value="30">
+                        </div>
+                        <div class="form-row">
+                            <label for="key-note">Note (optional)</label>
+                            <input id="key-note" type="text" maxlength="120" placeholder="Buyer / batch note">
+                        </div>
+                        <button class="btn btn-primary" type="submit" id="key-submit">Generate keys</button>
+                    </form>
+                    <div class="generated-box" id="keys-generated">
+                        <h4>New keys — click to copy</h4>
+                        <div class="generated-list" id="keys-generated-list"></div>
+                    </div>
+                </section>
+
+                <section class="card card-pad">
+                    <h2 class="card-title">Generate invite codes</h2>
+                    <p class="card-desc" style="margin-bottom:16px">Every new account needs a valid invite code. Each code can be used once.</p>
+                    <form id="invite-form">
+                        <div class="form-grid">
+                            <div class="form-row">
+                                <label for="invite-count">Quantity</label>
+                                <input id="invite-count" type="number" min="1" max="100" value="1">
+                            </div>
+                            <div class="form-row">
+                                <label for="invite-note">Note (optional)</label>
+                                <input id="invite-note" type="text" maxlength="120" placeholder="Who is it for?">
+                            </div>
+                        </div>
+                        <button class="btn btn-primary" type="submit" id="invite-submit">Generate invites</button>
+                    </form>
+                    <div class="generated-box" id="invites-generated">
+                        <h4>New invite codes — click to copy</h4>
+                        <div class="generated-list" id="invites-generated-list"></div>
+                    </div>
+                </section>
+            </div>
+
+            <section class="card card-pad" style="margin-top:20px">
+                <div class="page-head" style="margin-bottom:12px">
+                    <div>
+                        <h2 class="card-title">Subscription keys</h2>
+                        <p class="card-desc">Latest 500 keys.</p>
+                    </div>
+                </div>
+                <div class="table-wrap">
+                    <table>
+                        <thead>
+                            <tr><th>Key</th><th>Days</th><th>Status</th><th>Redeemed by</th><th>Created</th><th>Note</th><th></th></tr>
+                        </thead>
+                        <tbody id="keys-body"><tr><td colspan="7" class="loading">Loading…</td></tr></tbody>
+                    </table>
+                </div>
+            </section>
+
+            <section class="card card-pad" style="margin-top:20px">
+                <h2 class="card-title">Invite codes</h2>
+                <p class="card-desc" style="margin-bottom:14px">Latest 500 invite codes.</p>
+                <div class="table-wrap">
+                    <table>
+                        <thead>
+                            <tr><th>Code</th><th>Status</th><th>Used by</th><th>Created</th><th>Used at</th><th>Note</th></tr>
+                        </thead>
+                        <tbody id="invites-body"><tr><td colspan="6" class="loading">Loading…</td></tr></tbody>
+                    </table>
+                </div>
+            </section>
+
+            <section class="card card-pad" style="margin-top:20px">
+                <h2 class="card-title">Users</h2>
+                <p class="card-desc" style="margin-bottom:14px">Grant subscription time, change roles or ban accounts.</p>
+                <div class="table-wrap">
+                    <table>
+                        <thead>
+                            <tr><th>Username</th><th>Email</th><th>Role</th><th>Subscription</th><th>Status</th><th>Actions</th></tr>
+                        </thead>
+                        <tbody id="users-body"><tr><td colspan="6" class="loading">Loading…</td></tr></tbody>
+                    </table>
+                </div>
+            </section>
+        </div>
+    </div>
+</main>
+
+<footer class="site-footer">
+    <div class="container footer-row">
+        <div>© <span id="year"></span> ChristmasSense. Private community project.</div>
+        <div class="footer-links">
+            <a href="index.html">Home</a>
+            <a href="forum.html">Forum</a>
+            <a href="account.html">Account</a>
+            <a href="https://discord.gg/Rs5pPWQd9" target="_blank" rel="noopener noreferrer">Discord</a>
+        </div>
+    </div>
+</footer>
+
+<script type="module" src="js/admin.js?v=10"></script>
+</body>
+</html>

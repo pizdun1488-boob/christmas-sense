@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob: https:; connect-src 'self' https://egbsshfvwibetzcqhqyo.supabase.co wss://egbsshfvwibetzcqhqyo.supabase.co; object-src 'none'; base-uri 'self'; form-action 'self'">
+    <title>Forum — ChristmasSense</title>
+    <link rel="icon" type="image/svg+xml" href="favicon.svg">
+    <link rel="stylesheet" href="css/style.css?v=12">
+    <script src="assets/vendor/supabase.min.js"></script>
+</head>
+<body data-page="forum">
+<div class="shimmer-line top-shimmer"></div>
+<canvas id="snow"></canvas>
+
+<header class="site-header">
+    <nav class="nav">
+        <a class="brand" href="index.html"><span class="christmas">CHRISTMAS</span><span class="sense">SENSE</span></a>
+        <div class="nav-links" id="nav-links">
+            <a href="index.html">Home</a>
+            <a href="forum.html">Forum</a>
+            <a href="https://discord.gg/Rs5pPWQd9" class="nav-discord" target="_blank" rel="noopener noreferrer">Discord</a>
+            <a href="chat.html" data-auth="user" hidden>Chat</a>
+            <a href="account.html" data-auth="user" hidden>Account</a>
+            <a href="admin.html" data-auth="owner" hidden>Admin</a>
+        </div>
+        <div class="nav-right">
+            <div id="nav-user" hidden></div>
+            <a href="login.html" class="nav-login" data-auth="guest">Sign in</a>
+            <a href="register.html" class="btn btn-primary btn-sm nav-cta" data-auth="guest">Invite signup</a>
+            <button type="button" class="btn btn-ghost btn-sm nav-logout" data-auth="user" data-action="logout" hidden>Logout</button>
+            <button type="button" class="nav-toggle" id="nav-toggle" aria-label="Menu">☰</button>
+        </div>
+    </nav>
+</header>
+
+<main class="page">
+    <div class="container">
+        <div class="page-head">
+            <div>
+                <div class="eyebrow">Community</div>
+                <h1 class="page-title">Forum</h1>
+                <p class="page-sub">Announcements, help, configs, scripts and everything else for ChristmasSense members.</p>
+            </div>
+        </div>
+
+        <div id="forum-gate" class="card card-pad card-shimmer" hidden>
+            <h2 class="card-title">Members only</h2>
+            <p class="card-desc" style="margin-bottom:18px">The ChristmasSense forum is available to registered members. Sign in or create an account with an invite code.</p>
+            <div class="hero-actions" style="margin-top:0">
+                <a class="btn btn-primary" href="login.html?next=forum.html">Sign in</a>
+                <a class="btn" href="register.html">Invite signup</a>
+            </div>
+        </div>
+
+        <div id="forum-app" hidden>
+            <div id="forum-banned" class="alert alert-danger" hidden>Your account is banned. You can read the forum, but posting is disabled.</div>
+            <div class="forum-layout">
+                <aside class="card side-list" id="category-nav"></aside>
+                <section id="forum-main"></section>
+            </div>
+        </div>
+    </div>
+</main>
+
+<footer class="site-footer">
+    <div class="container footer-row">
+        <div>© <span id="year"></span> ChristmasSense. Private community project.</div>
+        <div class="footer-links">
+            <a href="index.html">Home</a>
+            <a href="forum.html">Forum</a>
+            <a href="account.html">Account</a>
+            <a href="https://discord.gg/Rs5pPWQd9" target="_blank" rel="noopener noreferrer">Discord</a>
+        </div>
+    </div>
+</footer>
+
+<script type="module" src="js/forum.js?v=8"></script>
+</body>
+</html>

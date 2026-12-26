@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: https:; connect-src 'self' https://egbsshfvwibetzcqhqyo.supabase.co wss://egbsshfvwibetzcqhqyo.supabase.co; object-src 'none'; base-uri 'self'; form-action 'self'">
+    <title>Invite signup — ChristmasSense</title>
+    <link rel="icon" type="image/svg+xml" href="favicon.svg">
+    <link rel="stylesheet" href="css/style.css?v=12">
+    <script src="assets/vendor/supabase.min.js"></script>
+</head>
+<body data-page="register">
+<div class="shimmer-line top-shimmer"></div>
+<canvas id="snow"></canvas>
+
+<header class="site-header">
+    <nav class="nav">
+        <a class="brand" href="index.html"><span class="christmas">CHRISTMAS</span><span class="sense">SENSE</span></a>
+        <div class="nav-links" id="nav-links">
+            <a href="index.html">Home</a>
+            <a href="forum.html">Forum</a>
+            <a href="https://discord.gg/Rs5pPWQd9" class="nav-discord" target="_blank" rel="noopener noreferrer">Discord</a>
+            <a href="chat.html" data-auth="user" hidden>Chat</a>
+            <a href="account.html" data-auth="user" hidden>Account</a>
+            <a href="admin.html" data-auth="owner" hidden>Admin</a>
+        </div>
+        <div class="nav-right">
+            <div id="nav-user" hidden></div>
+            <a href="login.html" class="nav-login" data-auth="guest">Sign in</a>
+            <a href="register.html" class="btn btn-primary btn-sm nav-cta" data-auth="guest">Invite signup</a>
+            <button type="button" class="btn btn-ghost btn-sm nav-logout" data-auth="user" data-action="logout" hidden>Logout</button>
+            <button type="button" class="nav-toggle" id="nav-toggle" aria-label="Menu">☰</button>
+        </div>
+    </nav>
+</header>
+
+<main class="page">
+    <div class="container narrow">
+        <div class="auth-wrap">
+            <div class="card auth-card card-shimmer">
+                <div class="auth-head">
+                    <div class="eyebrow" style="justify-content:center">Invite only</div>
+                    <h1>Create account</h1>
+                    <p>Registration is closed to the public. Enter a valid invite code from the owner to join ChristmasSense.</p>
+                </div>
+                <div id="form-message" class="form-message"></div>
+                <form id="register-form" novalidate>
+                    <div class="form-row">
+                        <label for="invite">Invite code</label>
+                        <input id="invite" name="invite" type="text" autocomplete="off" placeholder="CS-INV-XXXXXXXX" maxlength="40" required>
+                        <p class="form-hint" id="invite-hint">Codes are single-use and case-insensitive.</p>
+                    </div>
+                    <div class="form-row">
+                        <label for="username">Username</label>
+                        <input id="username" name="username" type="text" autocomplete="username" placeholder="2–32 characters" maxlength="32" required>
+                    </div>
+                    <div class="form-row">
+                        <label for="email">Email</label>
+                        <input id="email" name="email" type="email" autocomplete="email" placeholder="you@example.com" required>
+                    </div>
+                    <div class="form-grid">
+                        <div class="form-row">
+                            <label for="password">Password</label>
+                            <input id="password" name="password" type="password" autocomplete="new-password" placeholder="Min. 8 characters" minlength="8" required>
+                        </div>
+                        <div class="form-row">
+                            <label for="password2">Repeat password</label>
+                            <input id="password2" name="password2" type="password" autocomplete="new-password" placeholder="Repeat password" minlength="8" required>
+                        </div>
+                    </div>
+                    <button class="btn btn-primary btn-block" type="submit" id="register-submit">Create account</button>
+                </form>
+                <div class="auth-foot">
+                    Already registered? <a href="login.html">Sign in</a>.
+                </div>
+            </div>
+        </div>
+    </div>
+</main>
+
+<footer class="site-footer">
+    <div class="container footer-row">
+        <div>© <span id="year"></span> ChristmasSense. Private community project.</div>
+        <div class="footer-links">
+            <a href="index.html">Home</a>
+            <a href="forum.html">Forum</a>
+            <a href="login.html">Sign in</a>
+            <a href="https://discord.gg/Rs5pPWQd9" target="_blank" rel="noopener noreferrer">Discord</a>
+        </div>
+    </div>
+</footer>
+
+<script type="module" src="js/register.js?v=7"></script>
+</body>
+</html>

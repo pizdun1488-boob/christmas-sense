@@ -1,0 +1,236 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: https:; connect-src 'self' https://egbsshfvwibetzcqhqyo.supabase.co wss://egbsshfvwibetzcqhqyo.supabase.co; object-src 'none'; base-uri 'self'; form-action 'self'">
+    <title>ChristmasSense — Private CS:GO community</title>
+    <meta name="description" content="ChristmasSense — invite-only CS:GO community, forum, subscription keys and loader access.">
+    <link rel="icon" type="image/svg+xml" href="favicon.svg">
+    <link rel="stylesheet" href="css/style.css?v=12">
+    <script src="assets/vendor/supabase.min.js"></script>
+</head>
+<body data-page="home">
+<div class="shimmer-line top-shimmer"></div>
+<canvas id="snow"></canvas>
+
+<header class="site-header">
+    <nav class="nav">
+        <a class="brand" href="index.html"><span class="christmas">CHRISTMAS</span><span class="sense">SENSE</span></a>
+        <div class="nav-links" id="nav-links">
+            <a href="index.html">Home</a>
+            <a href="forum.html">Forum</a>
+            <a href="https://discord.gg/Rs5pPWQd9" class="nav-discord" target="_blank" rel="noopener noreferrer">Discord</a>
+            <a href="chat.html" data-auth="user" hidden>Chat</a>
+            <a href="account.html" data-auth="user" hidden>Account</a>
+            <a href="admin.html" data-auth="owner" hidden>Admin</a>
+        </div>
+        <div class="nav-right">
+            <div id="nav-user" hidden></div>
+            <a href="login.html" class="nav-login" data-auth="guest">Sign in</a>
+            <a href="register.html" class="btn btn-primary btn-sm nav-cta" data-auth="guest">Invite signup</a>
+            <button type="button" class="btn btn-ghost btn-sm nav-logout" data-auth="user" data-action="logout" hidden>Logout</button>
+            <button type="button" class="nav-toggle" id="nav-toggle" aria-label="Menu">☰</button>
+        </div>
+    </nav>
+</header>
+
+<main>
+    <section class="hero">
+        <div class="container hero-grid">
+            <div>
+                <div class="eyebrow">Private CS:GO community</div>
+                <h1><span class="white">CHRISTMAS</span><br><span class="red">SENSE</span></h1>
+                <p class="hero-lead">
+                    A private, invite-only home for the ChristmasSense project: releases, a community forum,
+                    subscription keys and a loader secured by your site account.
+                </p>
+                <div class="hero-actions" id="hero-actions">
+                    <a class="btn btn-primary" href="register.html">Get invited access</a>
+                    <a class="btn" href="forum.html">Visit the forum</a>
+                </div>
+                <div class="hero-stats">
+                    <div class="stat"><strong>Invite only</strong><span>Registration</span></div>
+                    <div class="stat"><strong>30 days</strong><span>Standard key</span></div>
+                    <div class="stat"><strong>CS:GO legacy</strong><span>Loader target</span></div>
+                    <div class="stat"><strong>24 / 7</strong><span>Forum access</span></div>
+                </div>
+            </div>
+            <aside class="hero-card">
+                <div class="shimmer-line card-shimmer-line"></div>
+                <div class="window-dots"><span></span><span></span><span></span></div>
+                <h3>Your access, in one place</h3>
+                <p>Create an account with an invite code, redeem a subscription key and download the loader from your dashboard.</p>
+                <div class="feature-row"><span class="dot"></span><span>Invite-gated registration</span></div>
+                <div class="feature-row"><span class="dot"></span><span>One-time subscription keys</span></div>
+                <div class="feature-row"><span class="dot"></span><span>Loader sign-in with site account</span></div>
+                <div class="feature-row"><span class="dot"></span><span>Community forum &amp; configs</span></div>
+                <div id="hero-status" style="margin-top:18px"></div>
+            </aside>
+        </div>
+    </section>
+
+    <section class="section">
+        <div class="container">
+            <div class="section-head">
+                <div class="eyebrow">What's inside</div>
+                <h2>Built for the ChristmasSense community</h2>
+                <p>Everything around the loader: identity, keys, downloads and a place to talk with other users.</p>
+            </div>
+            <div class="grid grid-3">
+                <article class="feature-card">
+                    <div class="feature-icon">A</div>
+                    <h3>Rage &amp; Legit</h3>
+                    <p>Ragebot, legitbot and triggerbot settings tuned for CS:GO legacy with configurable hitboxes and keybinds.</p>
+                </article>
+                <article class="feature-card">
+                    <div class="feature-icon">AA</div>
+                    <h3>Anti-aim</h3>
+                    <p>Fake lag, desync, freestanding and manual anti-aim controls for a sharp, configurable playstyle.</p>
+                </article>
+                <article class="feature-card">
+                    <div class="feature-icon">V</div>
+                    <h3>Visuals &amp; Skins</h3>
+                    <p>Player ESP, colored models, glove, knife, agent and weapon skin changers with live previews.</p>
+                </article>
+                <article class="feature-card">
+                    <div class="feature-icon">L</div>
+                    <h3>Lua Scripts</h3>
+                    <p>Extend the menu with Lua scripts. Share snippets and full scripts in the dedicated forum section.</p>
+                </article>
+                <article class="feature-card">
+                    <div class="feature-icon">M</div>
+                    <h3>Movement</h3>
+                    <p>Pixel surf, edge bug, mini jump, jump buffer, crouch jump and a movement HUD built into the menu.</p>
+                </article>
+                <article class="feature-card">
+                    <div class="feature-icon">F</div>
+                    <h3>Community Forum</h3>
+                    <p>Announcements, help, configs, scripts and off-topic boards — invite-only accounts only.</p>
+                </article>
+            </div>
+        </div>
+    </section>
+
+    <section class="section" id="screenshots">
+        <div class="container">
+            <div class="section-head gallery-head">
+                <div>
+                    <div class="eyebrow">Menu preview</div>
+                    <h2>See ChristmasSense in action</h2>
+                    <p>Real screenshots of our menu — rage, visuals, movement, skins and configs. Use the arrows, dots, swipe or drag to browse.</p>
+                </div>
+                <div class="gallery-controls">
+                    <button type="button" class="gallery-arrow" id="gallery-prev" aria-label="Previous screenshot">‹</button>
+                    <button type="button" class="gallery-arrow" id="gallery-next" aria-label="Next screenshot">›</button>
+                </div>
+            </div>
+            <div class="gallery-shell">
+                <div class="gallery-track" id="gallery-track" tabindex="0" aria-label="ChristmasSense menu screenshots">
+                    <figure class="shot-card is-active" data-index="0">
+                        <div class="shot-frame"><img src="assets/screenshots/01-legit.png" alt="ChristmasSense Legit menu" loading="lazy" draggable="false"></div>
+                        <figcaption><span class="shot-num">01</span><span class="shot-title">Legit</span><span class="shot-sub">Aimbot &amp; triggerbot</span></figcaption>
+                    </figure>
+                    <figure class="shot-card" data-index="1">
+                        <div class="shot-frame"><img src="assets/screenshots/02-rage.png" alt="ChristmasSense Rage menu" loading="lazy" draggable="false"></div>
+                        <figcaption><span class="shot-num">02</span><span class="shot-title">Rage</span><span class="shot-sub">Ragebot, anti-aim &amp; fake lag</span></figcaption>
+                    </figure>
+                    <figure class="shot-card" data-index="2">
+                        <div class="shot-frame"><img src="assets/screenshots/03-visuals.png" alt="ChristmasSense Visuals menu" loading="lazy" draggable="false"></div>
+                        <figcaption><span class="shot-num">03</span><span class="shot-title">Visuals</span><span class="shot-sub">Player ESP &amp; colored models</span></figcaption>
+                    </figure>
+                    <figure class="shot-card" data-index="3">
+                        <div class="shot-frame"><img src="assets/screenshots/04-misc.png" alt="ChristmasSense Misc menu" loading="lazy" draggable="false"></div>
+                        <figcaption><span class="shot-num">04</span><span class="shot-title">Misc</span><span class="shot-sub">Movement, HUD &amp; settings</span></figcaption>
+                    </figure>
+                    <figure class="shot-card" data-index="4">
+                        <div class="shot-frame"><img src="assets/screenshots/05-skins.png" alt="ChristmasSense Skins menu" loading="lazy" draggable="false"></div>
+                        <figcaption><span class="shot-num">05</span><span class="shot-title">Skins</span><span class="shot-sub">Skins &amp; live preview</span></figcaption>
+                    </figure>
+                    <figure class="shot-card" data-index="5">
+                        <div class="shot-frame"><img src="assets/screenshots/06-config.png" alt="ChristmasSense Config menu" loading="lazy" draggable="false"></div>
+                        <figcaption><span class="shot-num">06</span><span class="shot-title">Config</span><span class="shot-sub">Presets &amp; config management</span></figcaption>
+                    </figure>
+                </div>
+                <div class="gallery-dots" id="gallery-dots" aria-label="Choose screenshot"></div>
+            </div>
+        </div>
+    </section>
+
+
+    <section class="section" id="discord">
+        <div class="container">
+            <div class="card card-pad card-shimmer discord-cta">
+                <div class="discord-cta-text">
+                    <div class="eyebrow">Community</div>
+                    <h2>Join our Discord</h2>
+                    <p>Open to everyone &mdash; no registration needed. Chat, updates, announcements and support for ChristmasSense.</p>
+                </div>
+                <a class="btn btn-primary" href="https://discord.gg/Rs5pPWQd9" target="_blank" rel="noopener noreferrer">Join Discord</a>
+            </div>
+        </div>
+    </section>
+
+    <section class="section">
+        <div class="container">
+            <div class="section-head">
+                <div class="eyebrow">Latest discussions</div>
+                <h2>From the forum</h2>
+                <p>Fresh threads from the ChristmasSense community.</p>
+            </div>
+            <div id="latest-threads" class="thread-list">
+                <div class="loading">Loading threads…</div>
+            </div>
+        </div>
+    </section>
+
+    <section class="section">
+        <div class="container">
+            <div class="section-head">
+                <div class="eyebrow">How access works</div>
+                <h2>Three steps to the loader</h2>
+            </div>
+            <div class="grid grid-3">
+                <article class="card card-pad card-shimmer">
+                    <div class="card-title">01 — Invite</div>
+                    <p class="card-desc">Registration is closed to the public. Get an invite code from the owner to create your account.</p>
+                </article>
+                <article class="card card-pad card-shimmer">
+                    <div class="card-title">02 — Subscription key</div>
+                    <p class="card-desc">Buy a key for the duration you need and redeem it in your account dashboard. The time is added instantly.</p>
+                    <div style="margin-top:16px">
+                        <a class="btn btn-primary btn-sm" href="https://funpay.com/lots/offer?id=80583219" target="_blank" rel="noopener noreferrer">Buy key on FunPay</a>
+                    </div>
+                </article>
+                <article class="card card-pad card-shimmer">
+                    <div class="card-title">03 — Download &amp; sign in</div>
+                    <p class="card-desc">Download the loader, sign in with your site email and password, and it checks your active subscription.</p>
+                </article>
+            </div>
+            <article class="card card-pad card-shimmer lua-folder-card">
+                <div class="eyebrow">Lua scripts</div>
+                <h2 class="card-title">Where to put Lua scripts</h2>
+                <p class="card-desc">The loader automatically creates a separate Lua folder inside your CS:GO directory. Drop your <strong>.lua</strong> files there:</p>
+                <div class="lua-path mono">C:\Program Files (x86)\Steam\steamapps\common\csgo legacy\lua christmas sense\</div>
+                <p class="card-desc">Then open <strong>Config → Lua</strong> in the menu, select a script and click <strong>Load script</strong>. Use <strong>Load on startup</strong> to enable it automatically. Scripts from the original Gamesense folder are not shown.</p>
+            </article>
+        </div>
+    </section>
+</main>
+
+<footer class="site-footer">
+    <div class="container footer-row">
+        <div>© <span id="year"></span> ChristmasSense. Private community project.</div>
+        <div class="footer-links">
+            <a href="index.html">Home</a>
+            <a href="forum.html">Forum</a>
+            <a href="account.html">Account</a>
+            <a href="https://discord.gg/Rs5pPWQd9" target="_blank" rel="noopener noreferrer">Discord</a>
+        </div>
+    </div>
+</footer>
+
+<script type="module" src="js/home.js?v=13"></script>
+<script type="module" src="js/gallery.js?v=7"></script>
+</body>
+</html>

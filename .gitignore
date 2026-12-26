@@ -1,0 +1,6 @@
+supabase/
+downloads/payload.bin
+private/
+.env
+*.pem
+*.key
